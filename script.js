@@ -126,8 +126,8 @@ filterTransactions(selectedBranch);
 const branchNames = [ "North Branch", "South Branch", "Central Branch" ];
 const branchRankings = [];
 
-for (let i = 0; i < branchNames.length; i++) { let netTransactionActivity = 0;
-  const currentBranch = branchNames[i];
+for (let rankingBranchIndex = 0; rankingBranchIndex < branchNames.length; rankingBranchIndex++) { let netTransactionActivity = 0;
+  const currentBranch = branchNames[rankingBranchIndex];
 const branchTransactions = transactions.filter(function(transaction) {
   return transaction.branchName === currentBranch;
   });
