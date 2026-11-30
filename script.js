@@ -2,50 +2,51 @@ const transactions = [ ];
 const transactionCategories = [ "Personal banking", "Business banking", "Utilities", "Retail" ];
 const transactionMonths = [1, 2, 3, 4, 1, 5, 6, 1, 7, 8, 9, 10, 11, 12];
 
-for ( let i = 0; i < 100; i++) { 
+for ( let branchTransactionIndex = 0; branchTransactionIndex < 100; branchTransactionIndex++) { 
 let transactionType = "";
 let amount = 0;
-const transactionCategory = transactionCategories[i % 4];
+const transactionCategory = transactionCategories[branchTransactionIndex % 4];
   
-if (i % 2 === 0) {
+if (branchTransactionIndex % 2 === 0) {
   transactionType = "Deposit";
 } else { 
   transactionType = "Withdrawal"; }
 
 if (transactionType === "Deposit") {
-  amount = 500 + ( i % 20 ) * 500;
+  amount = 500 + ( branchTransactionIndex % 20 ) * 500;
 } else {
-  amount = 100 + ( i % 50 ) * 100;
+  amount = 100 + ( branchTransactionIndex % 50 ) * 100;
 }
   
  transactions.push( {
-  date: `2026-${String(transactionMonths[i % 14]).padStart(2, "0")}-15`,
-  transactionId: `TXN-${String(i + 1).padStart(3, "0")}`,
+  date: `2026-${String(transactionMonths[branchTransactionIndex % 14]).padStart(2, "0")}-15`,
+  transactionId: `TXN-${String(branchTransactionIndex + 1).padStart(3, "0")}`,
   branchName: "North Branch",
   amount: amount,
   transactionType: transactionType,
   transactionCategory: transactionCategory
   });
 }
-for ( let i = 100; i < 200; i++) { 
+
+for ( let branchTransactionIndex = 100; branchTransactionIndex < 200; branchTransactionIndex++) { 
 let transactionType = "";
 let amount = 0;
-const transactionCategory = transactionCategories[i % 4];
+const transactionCategory = transactionCategories[branchTransactionIndex % 4];
   
-if (i % 2 === 0) {
+if (branchTransactionIndex % 2 === 0) {
   transactionType = "Deposit";
 } else { 
   transactionType = "Withdrawal"; }
 
 if (transactionType === "Deposit") {
-  amount = 500 + ( i % 20 ) * 500 + 2000;
+  amount = 500 + ( branchTransactionIndex % 20 ) * 500 + 2000;
 } else {
-  amount = 100 + ( i % 50 ) * 100;
+  amount = 100 + ( branchTransactionIndex % 50 ) * 100;
 }
   
  transactions.push( {
-  date: `2026-${String(transactionMonths[i % 14]).padStart(2, "0")}-15`,
-  transactionId: `TXN-${String(i + 1).padStart(3, "0")}`,
+  date: `2026-${String(transactionMonths[branchTransactionIndex % 14]).padStart(2, "0")}-15`,
+  transactionId: `TXN-${String(branchTransactionIndex + 1).padStart(3, "0")}`,
   branchName: "South Branch",
   amount: amount,
   transactionType: transactionType,
@@ -53,25 +54,25 @@ if (transactionType === "Deposit") {
   });
 }
 
-for ( let i = 200; i < 300; i++) { 
+for ( let branchTransactionIndex = 200; branchTransactionIndex < 300; branchTransactionIndex++) { 
 let transactionType = "";
 let amount = 0;
-const transactionCategory = transactionCategories[i % 4];
+const transactionCategory = transactionCategories[branchTransactionIndex % 4];
   
-if (i % 2 === 0) {
+if (branchTransactionIndex % 2 === 0) {
   transactionType = "Deposit";
 } else { 
   transactionType = "Withdrawal"; }
 
 if (transactionType === "Deposit") {
-  amount = 500 + ( i % 20 ) * 500 + 4000;
+  amount = 500 + ( branchTransactionIndex % 20 ) * 500 + 4000;
 } else {
-  amount = 100 + ( i % 50 ) * 100;
+  amount = 100 + ( branchTransactionIndex % 50 ) * 100;
 }
   
  transactions.push( {
-  date: `2026-${String(transactionMonths[i % 14]).padStart(2, "0")}-15`,
-  transactionId: `TXN-${String(i + 1).padStart(3, "0")}`,
+  date: `2026-${String(transactionMonths[branchTransactionIndex % 14]).padStart(2, "0")}-15`,
+  transactionId: `TXN-${String(branchTransactionIndex + 1).padStart(3, "0")}`,
   branchName: "Central Branch",
   amount: amount,
   transactionType: transactionType,
