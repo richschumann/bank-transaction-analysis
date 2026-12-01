@@ -149,7 +149,7 @@ branchRankings.sort(function(branchA, branchB) {
 
 const branchRankingsElement = document.getElementById("branch-rankings");
 
-for (let i = 0; i < branchRankings.length; i++) {
+for (let branchRankIndex = 0; branchRankIndex < branchRankings.length; branchRankIndex++) {
   const rankingItem = document.createElement("li");                                               
-rankingItem.textContent = branchRankings[i].branchName  + " - " + branchRankings[i].netTransactionActivity.toLocaleString("en-US", { style: "currency", currency: "USD"});    branchRankingsElement.appendChild(rankingItem); 
+rankingItem.textContent = branchRankings[branchRankIndex].branchName  + " - " + branchRankings[branchRankIndex].netTransactionActivity.toLocaleString("en-US", { style: "currency", currency: "USD"});    branchRankingsElement.appendChild(rankingItem); 
 }
