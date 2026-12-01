@@ -1,164 +1,138 @@
-The request:
+# BankTrends Analysis — Project Plan
 
-A banking analysis dashboard that consolidates KPI's, branch comparisons, and transaction data into one dashboard, helping regional bank decision-makers monitor performance, evaluate goals, and identify areas of improvement.
+## 1. Project Overview
 
-Questions to ask:
-1. Who is the primary user? 
-The primary users will be regional bank managers, and executive leadership
-2. Which KPIs matter most? 
-Priority KPI’s will be, Total deposits, total withdrawals, transaction count, and net transaction activity, which will be calculated using the difference in total deposits and total withdrawals.
-3. How many branches will you compare? 
-It will be comparing data from 3 separate branches
-4. What transaction data will you include? 
-It with use transaction ID, transaction date, transaction branch, transaction amount, 4 transaction types: deposits, withdrawals, transfers, and payments, and 4 transaction categories: personal banking, business banking, retail, and utilities.
-5. What should the dashboard help someone identify? 
-It will help to identify: High and low-performing branches, Branch transaction patterns, deposit and withdrawal trends.
-6. Time period: Will your dashboard analyze one month, one quarter, or a full year of transactions?
-The analysis will span 3 months (1 quarter) of data transactions.
-7. Data source: Will you use invented sample banking data, or do you already have a dataset? 
-All data used will be invented for security reasons.
-8. Branch performance: How will you determine whether a branch is performing well?
-Branch performance will be determined by net transaction activity.
-Inputs:
-The dashboard will use:
-Transaction ID
-Transaction date
-Branch
-Transaction type
-Transaction category
-Transaction amount
-User-selected branch
-User-selected reporting period (monthly or quarterly)
+BankTrends Analysis is a JavaScript dashboard built in CodePen using invented banking transaction data. It helps regional bank managers and executive leadership monitor branch performance through key performance indicators (KPIs) and branch rankings.
 
-Steps:
-The program will:
-Read the transaction records.
-Apply the selected monthly or quarterly reporting period.
-Filter transactions by the selected branch, when applicable.
-Calculate total deposits.
-Calculate total withdrawals.
-Count transactions.
-Calculate net transaction activity.
-Rank all three branches from highest to lowest net transaction activity.
-Display the results in KPI cards.
-5. Outputs:
-dashboard will display:
-Total Deposits — sum of deposit transactions.
-Total Withdrawals — sum of withdrawal transactions.
-Transaction Count — number of qualifying transactions.
-Net Transaction Activity — deposits minus withdrawals.
-Branch Ranking — highest to lowest net transaction activity.
-Each KPI card will be clickable to display individual branch KPI details.
-6. Test Cases:
-We'll begin with a small invented dataset.
-Here is a sample set of transactions to use for testing:
-ID
-Branch
-Type
-Amount
-T001
-North
-Deposit
-$1,000
-T002
-North
-Withdrawal
-$200
-T003
-South
-Deposit
-$800
-T004
-South
-Withdrawal
-$300
-T005
-East
-Deposit
-$1,200
-T006
-East
-Withdrawal
-$400
+## 2. Users and Objectives
 
-Expected results:
-Branch
-Deposits
-Withdrawals
-Net activity
-North
-$1,000
-$200
-$800
-South
-$800
-$300
-$500
-East
-$1,200
-$400
-$800
+**Primary users:** Regional bank managers and executive leadership.
+
+**Objectives:**
+- Monitor deposits and withdrawals.
+- Compare branch performance.
+- Identify high- and low-performing branches.
+- Review net transaction activity.
+
+## 3. Data and Scope
+
+All transaction data is invented for security and privacy.
+
+The dashboard generates 300 transactions across three populated branches:
+- North Branch: 100 transactions.
+- South Branch: 100 transactions.
+- Central Branch: 100 transactions.
+
+A fourth option, Test Branch, contains no transactions and is used to test empty-result handling.
+
+### Transaction fields
+- Transaction ID
+- Transaction date
+- Branch name
+- Transaction amount
+- Transaction type: Deposit or Withdrawal
+- Transaction category: Personal banking, Business banking, Utilities, or Retail
+
+The generated data covers all 12 months of 2026.
+
+## 4. Dashboard Features
+
+### Branch Selection
+Users can select North Branch, South Branch, Central Branch, or Test Branch.
+
+### Key Performance Indicators
+The dashboard currently displays:
+- Total Deposits
+- Total Withdrawals
+- Net Transaction Activity
+
+Net transaction activity is calculated as:
+
+`Total Deposits - Total Withdrawals`
+
+### Branch Rankings
+The dashboard calculates net transaction activity independently for the three populated branches and ranks them from highest to lowest.
+
+Test Branch is excluded from rankings.
+
+### Empty-Branch Handling
+When a user selects Test Branch:
+- The dashboard displays "No transactions found".
+- All three KPI values are cleared so values from a previously selected branch are not left on screen.
+- Branch rankings remain unchanged.
+
+When a populated branch is selected again, its KPI values display normally.
+
+## 5. Inputs
+
+- Invented transaction records.
+- User-selected branch.
+
+## 6. Program Steps
+
+1. Generate invented transaction records for three branches.
+2. Store the records in a transaction array.
+3. Read the selected branch.
+4. Filter transactions by branch.
+5. Check whether matching transactions exist.
+6. If no transactions exist, clear the KPI values and display a message.
+7. If transactions exist, calculate total deposits and withdrawals.
+8. Calculate net transaction activity.
+9. Display the three KPIs.
+10. Calculate net transaction activity independently for each populated branch.
+11. Sort and display branch rankings.
+12. Repeat the KPI calculation when the user changes the selected branch.
+
+## 7. Outputs
+
+- Total deposits.
+- Total withdrawals.
+- Net transaction activity.
+- Branch rankings.
+- A message when no transactions are found.
+
+## 8. Test Cases
+
+### Illustrative Calculation Test
+
+Use these sample values to verify the net transaction activity calculation and ranking:
+
+| Branch | Deposits | Withdrawals | Net Activity |
+|---|---:|---:|---:|
+| North | $1,000 | $200 | $800 |
+| South | $800 | $300 | $500 |
+| Central | $1,200 | $400 | $800 |
 
 Expected ranking:
-North and East — tied at $800.
-South — $500.
-Why: Net transaction activity is calculated by subtracting withdrawals from deposits.
-Empty reporting period: Display "No transactions found." rather than showing zero-value KPI cards.
-7. Pseudocode:
-START
+1. North and Central — tied at $800.
+2. South — $500.
 
-LOAD invented transaction records
+### Empty-Branch Test
 
-DISPLAY monthly and quarterly reporting options
+When Test Branch is selected:
+- Display "No transactions found".
+- Clear all three KPI values.
+- Do not display stale values from the previously selected branch.
+- Keep branch rankings unchanged.
+- Exclude Test Branch from rankings.
 
-USER SELECTS reporting period
+When a populated branch is selected again, its KPI values should display normally.
 
-USER SELECTS branch or All branches
+## 9. Current Limitations and Future Improvements
 
-FILTER transactions by selected reporting period
+The following features are outside the scope of this version:
+- Transaction count KPI.
+- Transfers and payments.
+- Monthly and quarterly reporting controls.
+- All Branches dashboard view.
+- Clickable KPI cards with detailed branch information.
+- Trend visualizations.
 
-IF no transactions are found
-    DISPLAY "No transactions found."
+These may be considered for future versions.
 
-ELSE
-    IF All branches is selected
+## 10. Development Progress
 
-        CALCULATE KPIs for all three branches
-            Total deposits
-            Total withdrawals
-            Transaction count
-            Net transaction activity
-
-        RANK all three branches
-            HIGHEST net transaction activity FIRST
-
-        DISPLAY KPI cards for all three branches
-        DISPLAY branch ranking
-
-        WHEN user clicks a KPI card
-            DISPLAY that KPI's details for each branch
-        END WHEN
-
-    ELSE
-
-        FILTER transactions for selected branch
-
-        IF no transactions are found
-            DISPLAY "No transactions found."
-        ELSE
-            CALCULATE KPIs for selected branch
-            DISPLAY KPI cards for selected branch
-
-            WHEN user clicks a KPI card
-                DISPLAY selected branch's KPI details
-            END WHEN
-        END IF
-
-    END IF
-END IF
-
-END
-
-
-
-
+- Completed five variable-renaming refactoring commits to improve code readability without intentionally changing dashboard behavior.
+- Added Test Branch to the HTML branch selector for empty-result testing.
+- Completed empty-branch handling so all three KPI values clear when no transactions are found.
+- Verified in CodePen that the KPIs clear for Test Branch and return when a populated branch is selected again.
