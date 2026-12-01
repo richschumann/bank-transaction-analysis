@@ -143,8 +143,8 @@ netTransactionActivity = totalDeposits - totalWithdrawals;
 branchRankings.push({ branchName: currentBranch, netTransactionActivity: netTransactionActivity
   });
 }
-branchRankings.sort(function(a, b) {            
-  return b.netTransactionActivity - a.netTransactionActivity;
+branchRankings.sort(function(branchA, branchB) {            
+  return branchB.netTransactionActivity - branchA.netTransactionActivity;
   });
 
 const branchRankingsElement = document.getElementById("branch-rankings");
