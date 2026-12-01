@@ -94,8 +94,11 @@ const branchTransactions = transactions.filter(function(transaction) {
   return transaction.branchName === selectedBranch;
 });   
  if (branchTransactions.length === 0) {
- reportingMessage.textContent = "No transactions found"; 
-   return;
+    totalDepositsElement.textContent = "";
+    totalWithdrawalsElement.textContent = "";
+    netTransactionActivityElement.textContent = "";
+    reportingMessage.textContent = "No transactions found"; 
+    return;
  }
 reportingMessage.textContent = ""
 let totalDeposits = 0;
