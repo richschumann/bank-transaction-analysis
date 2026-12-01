@@ -16,6 +16,14 @@ You need nothing installed.
 4. View the Branch Performance Rankings to compare all three branches, ordered by net transaction activity from greatest to least.
 5. If a branch has no transactions, the KPI cards remain blank and the reporting status displays "No transactions found."
 
+ Test the empty-branch behavior:
+   1. Select **Test Branch** from the dropdown.
+   2. Verify that Total Deposits is blank.
+   3. Verify that Total Withdrawals is blank.
+   4. Verify that Net Transaction Activity is blank.
+   5. Verify that the reporting status displays **"No transactions found."**
+   6. Select a populated branch again and verify that its KPI values return.
+
 Or click **Code**, then **Download ZIP**, unzip the folder, and open `index.html` in your browser.
 
 ## What it looks like when it works
