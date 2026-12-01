@@ -134,9 +134,9 @@ const branchTransactions = transactions.filter(function(transaction) {
 let totalDeposits = 0;
 let totalWithdrawals = 0;
                                                
-for (let j = 0; j < branchTransactions.length; j++) {
-  if (branchTransactions[j].transactionType === "Deposit") { totalDeposits += branchTransactions[j].amount;}
-  if (branchTransactions[j].transactionType === "Withdrawal") { totalWithdrawals += branchTransactions[j].amount;}
+for (let currentBranchTransactionIndex = 0; currentBranchTransactionIndex < branchTransactions.length; currentBranchTransactionIndex++) {
+  if (branchTransactions[currentBranchTransactionIndex].transactionType === "Deposit") { totalDeposits += branchTransactions[currentBranchTransactionIndex].amount;}
+  if (branchTransactions[currentBranchTransactionIndex].transactionType === "Withdrawal") { totalWithdrawals += branchTransactions[currentBranchTransactionIndex].amount;}
 }
 netTransactionActivity = totalDeposits - totalWithdrawals;
                                                
