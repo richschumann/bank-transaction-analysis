@@ -97,15 +97,17 @@ When a populated branch is selected again, its KPI values display normally.
 
 Use these sample values to verify the net transaction activity calculation and ranking:
 
+
 | Branch | Deposits | Withdrawals | Net Activity |
 |---|---:|---:|---:|
-| North | $1,000 | $200 | $800 |
-| South | $800 | $300 | $500 |
-| Central | $1,200 | $400 | $800 |
+| North | $250,000 | $130,000 | $120,000 |
+| South | $350,000 | $130,000 | $220,000 |
+| Central | $450,000 | $130,000 | $320,000 |
 
 Expected ranking:
-1. North and Central — tied at $800.
-2. South — $500.
+1. Central Branch - $320,000.
+2. South Branch - $220,000.
+3. North Branch - $120,000
 
 ### Empty-Branch Test
 
