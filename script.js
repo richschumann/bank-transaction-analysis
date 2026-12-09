@@ -103,15 +103,15 @@ const branchTransactions = transactions.filter(function(transaction) {
 reportingMessage.textContent = ""
 let totalDeposits = 0;
   
-for (let i = 0; i < branchTransactions.length; i++) { 
-  if (branchTransactions[i].transactionType === "Deposit") { 
-  totalDeposits += branchTransactions[ i ].amount; 
+for (let filteredBranchTransactionIndex = 0; filteredBranchTransactionIndex < branchTransactions.length; filteredBranchTransactionIndex++) { 
+  if (branchTransactions[filteredBranchTransactionIndex].transactionType === "Deposit") { 
+  totalDeposits += branchTransactions[ filteredBranchTransactionIndex ].amount; 
   } 
 }
   let totalWithdrawals = 0;
 
-for (let i = 0; i < branchTransactions.length; i++) { 
-  if (branchTransactions[ i ].transactionType === "Withdrawal") { totalWithdrawals += branchTransactions[ i ].amount; 
+for (let filteredBranchTransactionIndex = 0; filteredBranchTransactionIndex < branchTransactions.length; filteredBranchTransactionIndex++) { 
+  if (branchTransactions[ filteredBranchTransactionIndex ].transactionType === "Withdrawal") { totalWithdrawals += branchTransactions[ filteredBranchTransactionIndex ].amount; 
  } 
 }
 const netTransactionActivity = totalDeposits - totalWithdrawals;
